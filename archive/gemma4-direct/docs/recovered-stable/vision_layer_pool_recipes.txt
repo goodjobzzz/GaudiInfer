@@ -1,0 +1,84 @@
+Recipe& Gemma4::vision_layer_recipe(uint32_t layer, uint32_t rows) {
+    const std::string key = "g4_vision_layer_T" + std::to_string(rows);
+    if (auto it = recipes_.find(key); it != recipes_.end()) return *it->second;
+    const auto& v = cfg_.vision;
+    const uint64_t h = v.hidden, d = v.head_dim, heads = v.heads, kv = v.kv_heads;
+    const std::string p = "visual.blocks." + std::to_string(layer) + ".";
+    GraphBuilder g(dev_);
+    Ops o(g);
+    TensorId x = g.input("x_in", DType::BF16, {rows, h});
+    TensorId norm_in = g.input("norm_in", DType::BF16, {h});
+    TensorId norm_post = g.input("norm_post", DType::BF16, {h});
+    TensorId norm_pre = g.input("norm_pre", DType::BF16, {h});
+    TensorId norm_ff_post = g.input("norm_post_ff", DType::BF16, {h});
+    TensorId qn = g.input("q_norm", DType::BF16, {d});
+    TensorId kn = g.input("k_norm", DType::BF16, {d});
+    TensorId qw = weight_input(g, "q", w_, p + "attn.q_proj.weight", {heads * d, h});
+    TensorId qs = weight_scale_input(g, "q", w_, p + "attn.q_proj.weight", {heads * d, h});
+    TensorId kw = weight_input(g, "k", w_, p + "attn.k_proj.weight", {kv * d, h});
+    TensorId ks = weight_scale_input(g, "k", w_, p + "attn.k_proj.weight", {kv * d, h});
+    TensorId vw = weight_input(g, "v", w_, p + "attn.v_proj.weight", {kv * d, h});
+    TensorId vs = weight_scale_input(g, "v", w_, p + "attn.v_proj.weight", {kv * d, h});
+    TensorId ow = weight_input(g, "o", w_, p + "attn.o_proj.weight", {h, heads * d});
+    TensorId os = weight_scale_input(g, "o", w_, p + "attn.o_proj.weight", {h, heads * d});
+    TensorId gu = weight_input(g, "gate_up", w_, p + "mlp.gate_up_proj.weight", {2 * v.intermediate, h});
+    TensorId gus = weight_scale_input(g, "gate_up", w_, p + "mlp.gate_up_proj.weight", {2 * v.intermediate, h});
+    TensorId down = weight_input(g, "down", w_, p + "mlp.down_proj.weight", {h, v.intermediate});
+    TensorId downs = weight_scale_input(g, "down", w_, p + "mlp.down_proj.weight", {h, v.intermediate});
+    TensorId cos = g.input("cos", DType::F32, {rows, 1, d});
+    TensorId sin = g.input("sin", DType::F32, {rows, 1, d});
+    TensorId xn = rms(o, x, norm_in, v.eps, "norm");
+    TensorId q = linear_ref(o, xn, qw, qs, row_weight(w_, p + "attn.q_proj.weight"), "qproj");
+    TensorId k = linear_ref(o, xn, kw, ks, row_weight(w_, p + "attn.k_proj.weight"), "kproj");
+    TensorId value = linear_ref(o, xn, vw, vs, row_weight(w_, p + "attn.v_proj.weight"), "vproj");
+    q = rope_full_cos(o, rms(o, o.reshape(q, {rows, heads, d}, "q3"), qn, v.eps, "qnorm"), cos, sin, "qrope");
+    k = rope_full_cos(o, rms(o, o.reshape(k, {rows, kv, d}, "k3"), kn, v.eps, "knorm"), cos, sin, "krope");
+    value = rms_unscaled(o, o.reshape(value, {rows, kv, d}, "v3"), v.eps, "vnorm");
+    TensorId vision_mask = g.input("mask", DType::BF16, {1, 1, rows, rows});
+    TensorId ctx = attention(o, q, k, value, cos, sin, rows, heads, kv, d, d, 0, vision_mask,
+                             true, 0, 0, false, kNoTensor, kNoTensor, "attn");
+    TensorId projected = linear_ref(o, ctx, ow, os, row_weight(w_, p + "attn.o_proj.weight"), "oproj");
+    TensorId residual = o.add(x, rms(o, projected, norm_post, v.eps, "post_attn"), "residual");
+    TensorId ff = dense_mlp(o, rms(o, residual, norm_pre, v.eps, "pre_ff"), gu, gus, down, downs,
+                            row_weight(w_, p + "mlp.gate_up_proj.weight"),
+                            row_weight(w_, p + "mlp.down_proj.weight"), v.intermediate, "mlp");
+    TensorId result = o.add(residual, rms(o, ff, norm_ff_post, v.eps, "post_ff"), "out");
+    output(g, result, "x_out", DType::BF16, {rows, h});
+    auto recipe = g.compile(key);
+    return *(recipes_[key] = std::move(recipe));
+}
+
+Recipe& Gemma4::vision_pool_recipe(uint32_t rows, uint32_t pooled_h, uint32_t pooled_w) {
+    const uint32_t pooled_rows = pooled_h * pooled_w;
+    const std::string key = "g4_vision_pool_T" + std::to_string(rows) + "_P" +
+                            std::to_string(pooled_h) + "x" + std::to_string(pooled_w);
+    if (auto it = recipes_.find(key); it != recipes_.end()) return *it->second;
+    const auto& v = cfg_.vision;
+    if (!pooled_h || !pooled_w || rows != pooled_rows * v.pooling_kernel * v.pooling_kernel)
+        throw std::invalid_argument("gemma4: vision pooling shape");
+    GraphBuilder g(dev_);
+    Ops o(g);
+    TensorId x = g.input("x_in", DType::BF16, {rows, v.hidden});
+    TensorId bias = g.input("std_bias", DType::BF16, {v.hidden});
+    TensorId scale = g.input("std_scale", DType::BF16, {v.hidden});
+    TensorId proj = weight_input(g, "embedding_projection", w_, "visual.embedding_projection.weight",
+                                 {cfg_.hidden, v.hidden});
+    TensorId proj_s = weight_scale_input(g, "embedding_projection", w_, "visual.embedding_projection.weight",
+                                         {cfg_.hidden, v.hidden});
+    TensorId xf = o.cast(x, DType::F32, "pool.f");
+    TensorId grid = o.reshape(xf, {pooled_h, v.pooling_kernel, pooled_w, v.pooling_kernel, v.hidden}, "pool.grid");
+    TensorId summed = o.reduce("sum", grid, 1, "pool.sum1");
+    summed = o.reduce("sum", summed, 3, "pool.sum2");
+    summed = o.reshape(summed, {pooled_rows, v.hidden}, "pool.flat");
+    summed = o.mul(summed, o.constant(1.0f / float(v.pooling_kernel * v.pooling_kernel), {1}, "pool.avg"),
+                   "pool.mean");
+    summed = o.mul(summed, o.constant(std::sqrt(float(v.hidden)), {1}, "pool.root"), "pool.scaled");
+    summed = o.mul(o.sub(summed, o.cast(bias, DType::F32, "pool.bias"), "pool.center"),
+                   o.cast(scale, DType::F32, "pool.scale"), "pool.std");
+    TensorId normalized = rms_unscaled(o, o.cast(summed, DType::BF16, "pool.bf"), v.eps, "embed.norm");
+    TensorId projected = linear_ref(o, normalized, proj, proj_s,
+                                    row_weight(w_, "visual.embedding_projection.weight"), "embed.proj");
+    output(g, projected, "x_out", DType::BF16, {pooled_rows, cfg_.hidden});
+    auto recipe = g.compile(key);
+    return *(recipes_[key] = std::move(recipe));
+}

@@ -1,0 +1,779 @@
+{
+    "schema": "g2e-gemma4-mme-descriptors-v1",
+    "descriptors": {
+        "gemma_d_q_f8": {
+            "M": 1,
+            "K": 5376,
+            "N": 8192,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_qfull_f8": {
+            "M": 1,
+            "K": 5376,
+            "N": 16384,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_k_f8": {
+            "M": 1,
+            "K": 5376,
+            "N": 4096,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_v_f8": {
+            "M": 1,
+            "K": 5376,
+            "N": 4096,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_kfull_f8": {
+            "M": 1,
+            "K": 5376,
+            "N": 2048,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_vfull_f8": {
+            "M": 1,
+            "K": 5376,
+            "N": 2048,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_o_f8": {
+            "M": 1,
+            "K": 8192,
+            "N": 5376,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_ofull_f8": {
+            "M": 1,
+            "K": 16384,
+            "N": 5376,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_gate_f8": {
+            "M": 1,
+            "K": 5376,
+            "N": 21504,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_up_f8": {
+            "M": 1,
+            "K": 5376,
+            "N": 21504,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_down_f8": {
+            "M": 1,
+            "K": 21504,
+            "N": 5376,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_lmhead_f8": {
+            "M": 1,
+            "K": 5376,
+            "N": 262144,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_a4b_d_q_f8": {
+            "M": 1,
+            "K": 2816,
+            "N": 4096,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_a4b_d_qfull_f8": {
+            "M": 1,
+            "K": 2816,
+            "N": 8192,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_a4b_d_k_f8": {
+            "M": 1,
+            "K": 2816,
+            "N": 2048,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_a4b_d_v_f8": {
+            "M": 1,
+            "K": 2816,
+            "N": 2048,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_a4b_d_kfull_f8": {
+            "M": 1,
+            "K": 2816,
+            "N": 1024,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_a4b_d_vfull_f8": {
+            "M": 1,
+            "K": 2816,
+            "N": 1024,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_a4b_d_o_f8": {
+            "M": 1,
+            "K": 4096,
+            "N": 2816,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_a4b_d_ofull_f8": {
+            "M": 1,
+            "K": 8192,
+            "N": 2816,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_a4b_d_gate_f8": {
+            "M": 1,
+            "K": 2816,
+            "N": 2112,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_a4b_d_up_f8": {
+            "M": 1,
+            "K": 2816,
+            "N": 2112,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_a4b_d_down_f8": {
+            "M": 1,
+            "K": 2112,
+            "N": 2816,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_a4b_d_lmhead_f8": {
+            "M": 1,
+            "K": 2816,
+            "N": 262144,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_a4b_d_router_f8": {
+            "M": 1,
+            "K": 2816,
+            "N": 128,
+            "A": "f8",
+            "B": "f8",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_lqk_1536": {
+            "M": 2,
+            "K": 256,
+            "N": 1536,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_lpv_1536": {
+            "M": 2,
+            "K": 1536,
+            "N": 256,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_256": {
+            "M": 8,
+            "K": 512,
+            "N": 256,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_256": {
+            "M": 8,
+            "K": 256,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_512": {
+            "M": 8,
+            "K": 512,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_512": {
+            "M": 8,
+            "K": 512,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_1024": {
+            "M": 8,
+            "K": 512,
+            "N": 1024,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_1024": {
+            "M": 8,
+            "K": 1024,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_2048": {
+            "M": 8,
+            "K": 512,
+            "N": 2048,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_2048": {
+            "M": 8,
+            "K": 2048,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_4096": {
+            "M": 8,
+            "K": 512,
+            "N": 4096,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_4096": {
+            "M": 8,
+            "K": 4096,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_8192": {
+            "M": 8,
+            "K": 512,
+            "N": 8192,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_8192": {
+            "M": 8,
+            "K": 8192,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_16384": {
+            "M": 8,
+            "K": 512,
+            "N": 16384,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_16384": {
+            "M": 8,
+            "K": 16384,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_32768": {
+            "M": 8,
+            "K": 512,
+            "N": 32768,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_32768": {
+            "M": 8,
+            "K": 32768,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_65536": {
+            "M": 8,
+            "K": 512,
+            "N": 65536,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_65536": {
+            "M": 8,
+            "K": 65536,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_131072": {
+            "M": 8,
+            "K": 512,
+            "N": 131072,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_131072": {
+            "M": 8,
+            "K": 131072,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_262144": {
+            "M": 8,
+            "K": 512,
+            "N": 262144,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_262144": {
+            "M": 8,
+            "K": 262144,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_lqk_128": {
+            "M": 128,
+            "K": 256,
+            "N": 1536,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_lpv_128": {
+            "M": 128,
+            "K": 1536,
+            "N": 256,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_128_256": {
+            "M": 128,
+            "K": 512,
+            "N": 256,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_128_256": {
+            "M": 128,
+            "K": 256,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_128_512": {
+            "M": 128,
+            "K": 512,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_128_512": {
+            "M": 128,
+            "K": 512,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_128_1024": {
+            "M": 128,
+            "K": 512,
+            "N": 1024,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_128_1024": {
+            "M": 128,
+            "K": 1024,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_128_2048": {
+            "M": 128,
+            "K": 512,
+            "N": 2048,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_128_2048": {
+            "M": 128,
+            "K": 2048,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_128_4096": {
+            "M": 128,
+            "K": 512,
+            "N": 4096,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_128_4096": {
+            "M": 128,
+            "K": 4096,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_128_8192": {
+            "M": 128,
+            "K": 512,
+            "N": 8192,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_128_8192": {
+            "M": 128,
+            "K": 8192,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_128_16384": {
+            "M": 128,
+            "K": 512,
+            "N": 16384,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_128_16384": {
+            "M": 128,
+            "K": 16384,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_128_32768": {
+            "M": 128,
+            "K": 512,
+            "N": 32768,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_128_32768": {
+            "M": 128,
+            "K": 32768,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_128_65536": {
+            "M": 128,
+            "K": 512,
+            "N": 65536,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_128_65536": {
+            "M": 128,
+            "K": 65536,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_128_131072": {
+            "M": 128,
+            "K": 512,
+            "N": 131072,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_128_131072": {
+            "M": 128,
+            "K": 131072,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_fqk_128_262144": {
+            "M": 128,
+            "K": 512,
+            "N": 262144,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": true
+        },
+        "gemma_d_fpv_128_262144": {
+            "M": 128,
+            "K": 262144,
+            "N": 512,
+            "A": "bf16",
+            "B": "bf16",
+            "C": "bf16",
+            "transpose_b": false
+        },
+        "gemma_d_q_f32": {
+            "M": 1,
+            "K": 5376,
+            "N": 8192,
+            "A": "f8",
+            "B": "f8",
+            "C": "f32",
+            "transpose_b": true
+        },
+        "gemma_d_qfull_f32": {
+            "M": 1,
+            "K": 5376,
+            "N": 16384,
+            "A": "f8",
+            "B": "f8",
+            "C": "f32",
+            "transpose_b": true
+        },
+        "gemma_d_k_f32": {
+            "M": 1,
+            "K": 5376,
+            "N": 4096,
+            "A": "f8",
+            "B": "f8",
+            "C": "f32",
+            "transpose_b": true
+        },
+        "gemma_d_v_f32": {
+            "M": 1,
+            "K": 5376,
+            "N": 4096,
+            "A": "f8",
+            "B": "f8",
+            "C": "f32",
+            "transpose_b": true
+        },
+        "gemma_d_kfull_f32": {
+            "M": 1,
+            "K": 5376,
+            "N": 2048,
+            "A": "f8",
+            "B": "f8",
+            "C": "f32",
+            "transpose_b": true
+        },
+        "gemma_d_vfull_f32": {
+            "M": 1,
+            "K": 5376,
+            "N": 2048,
+            "A": "f8",
+            "B": "f8",
+            "C": "f32",
+            "transpose_b": true
+        },
+        "gemma_d_o_f32": {
+            "M": 1,
+            "K": 8192,
+            "N": 5376,
+            "A": "f8",
+            "B": "f8",
+            "C": "f32",
+            "transpose_b": true
+        },
+        "gemma_d_ofull_f32": {
+            "M": 1,
+            "K": 16384,
+            "N": 5376,
+            "A": "f8",
+            "B": "f8",
+            "C": "f32",
+            "transpose_b": true
+        },
+        "gemma_d_gate_f32": {
+            "M": 1,
+            "K": 5376,
+            "N": 21504,
+            "A": "f8",
+            "B": "f8",
+            "C": "f32",
+            "transpose_b": true
+        },
+        "gemma_d_up_f32": {
+            "M": 1,
+            "K": 5376,
+            "N": 21504,
+            "A": "f8",
+            "B": "f8",
+            "C": "f32",
+            "transpose_b": true
+        },
+        "gemma_d_down_f32": {
+            "M": 1,
+            "K": 21504,
+            "N": 5376,
+            "A": "f8",
+            "B": "f8",
+            "C": "f32",
+            "transpose_b": true
+        },
+        "gemma_d_lmhead_f32": {
+            "M": 1,
+            "K": 5376,
+            "N": 262144,
+            "A": "f8",
+            "B": "f8",
+            "C": "f32",
+            "transpose_b": true
+        },
+        "gemma_d_lmhead_65536_f32": {
+            "M": 1,
+            "K": 5376,
+            "N": 65536,
+            "A": "f8",
+            "B": "f8",
+            "C": "f32",
+            "transpose_b": true
+        }
+    }
+}

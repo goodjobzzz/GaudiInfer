@@ -1,0 +1,31 @@
+Recipe& Gemma4::vision_patch_recipe(uint32_t rows) {
+    const std::string key = "g4_vision_patch_T" + std::to_string(rows);
+    if (auto it = recipes_.find(key); it != recipes_.end()) return *it->second;
+    const auto& v = cfg_.vision;
+    GraphBuilder g(dev_);
+    Ops o(g);
+    TensorId pixels = g.input("pixels", DType::F32, {rows, 3 * v.patch_size * v.patch_size});
+    TensorId positions = g.input("positions", DType::I32, {rows, 2});
+    TensorId patch = weight_input(g, "patch", w_, "visual.patch_embed.weight",
+                                  {v.hidden, 3 * v.patch_size * v.patch_size});
+    TensorId patch_s = weight_scale_input(g, "patch", w_, "visual.patch_embed.weight",
+                                          {v.hidden, 3 * v.patch_size * v.patch_size});
+    TensorId pos = g.input("position_bf16", DType::BF16, {2 * v.position_size, v.hidden});
+    TensorId normalized = o.cast(o.mul(o.sub(pixels, o.constant(0.5f, {1}, "pixels.half"), "pixels.sub"),
+                                       o.constant(2.0f, {1}, "pixels.two"), "pixels.norm"),
+                                 DType::BF16, "pixels.bf");
+    TensorId values = linear_ref(o, normalized, patch, patch_s, row_weight(w_, "visual.patch_embed.weight"), "patch.proj");
+    auto xy = o.split(positions, 1, {1, 1}, "positions.split");
+    TensorId px = o.reshape(xy[0], {rows}, "positions.x");
+    TensorId py = o.reshape(xy[1], {rows}, "positions.y");
+    // Converter flattens [2, position_size, hidden] in C order: x rows are
+    // [0,P), y rows are [P,2P). HF adds table[0,x] + table[1,y].
+    TensorId yindex = o.add(py, o.constant(float(v.position_size), {1}, "positions.offset", DType::I32),
+                            "positions.yindex");
+    TensorId qx = o.gather_rows(pos, px, "position.xq");
+    TensorId qy = o.gather_rows(pos, yindex, "position.yq");
+    TensorId positional = o.add(qx, qy, "position.sum");
+    output(g, o.add(values, positional, "patch.sum"), "x_out", DType::BF16, {rows, v.hidden});
+    auto recipe = g.compile(key);
+    return *(recipes_[key] = std::move(recipe));
+}
